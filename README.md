@@ -80,7 +80,7 @@ npm run dev
 
 - DELETE /api/v1/plans/:id - Delete a plan
 
-# Subscriptions
+### Subscriptions
 
 - GET /api/v1/subscriptions - List subscriptions
 
@@ -92,7 +92,7 @@ npm run dev
 
 - DELETE /api/v1/subscriptions/:id - Cancel subscription
 
-# Payments (Planned)
+### Payments (Planned)
 
 - GET /api/v1/payments - List all payments
 
@@ -100,7 +100,7 @@ npm run dev
 
 - GET /api/v1/payments/:id - Get a payment
 
-### ✅ Features
+## ✅ Features
 
 - ✅ Role-based access control
 
