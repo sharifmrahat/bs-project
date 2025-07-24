@@ -10,9 +10,8 @@ const router = express.Router();
 router
   .route("/")
   .post(
-    auth(Role.admin),
+    auth(Role.admin, Role.user),
     validateRequest(SubscriptionValidation.createSubscriptionZodSchema),
-
     SubscriptionController.insertSubscription
   )
   .get(auth(Role.admin), SubscriptionController.findSubscriptions);

@@ -60,26 +60,32 @@ model Subscription {
 }
 
 model Payment {
-  id               String       @id @default(uuid())
-  subscription     Subscription @relation(fields: [subscriptionId], references: [id])
+  id               String        @id @default(uuid())
+  subscription     Subscription  @relation(fields: [subscriptionId], references: [id])
   subscriptionId   String
-  user             User         @relation("UserPayments", fields: [userId], references: [id])
+  user             User          @relation("UserPayments", fields: [userId], references: [id])
   userId           String
   amountCents      Int
-  currency         String       @default("usd")
-  status           String
+  currency         String        @default("usd")
+  status           PaymentStatus
   paymentMethod    String?
   paymentGatewayId String?
   paidAt           DateTime?
-  isActive         Boolean      @default(true)
-  isDeleted        Boolean      @default(false)
-  createdAt        DateTime     @default(now())
-  updatedAt        DateTime     @updatedAt
+  isActive         Boolean       @default(true)
+  isDeleted        Boolean       @default(false)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
 }
 
 enum SubscriptionStatus {
   active
   canceled
+  pending
+}
+
+enum PaymentStatus {
+  succeeded
+  failed
   pending
 }
 

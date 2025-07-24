@@ -1,13 +1,35 @@
 import httpStatus from "http-status";
 import prismaClient from "../../../shared/prisma-client";
-import { Subscription } from "@prisma/client";
+import { PaymentStatus, Subscription } from "@prisma/client";
 import ApiError from "../../../utils/api-error";
 
 const insertSubscription = async (
-  payload: Subscription
+  payload: Subscription & {
+    initialPayment: { amount: number; currency: string; status: PaymentStatus };
+  }
 ): Promise<Subscription> => {
-  const created = await prismaClient.subscription.create({ data: payload });
-  return created;
+  const { initialPayment, ...subscriptionData } = payload;
+
+  const result = await prismaClient.$transaction(async (tx) => {
+    const createdSubscription = await tx.subscription.create({
+      data: subscriptionData,
+    });
+
+    await tx.payment.create({
+      data: {
+        subscriptionId: createdSubscription.id,
+        amountCents: initialPayment.amount,
+        currency: initialPayment.currency,
+        status: initialPayment.status,
+        userId: createdSubscription.userId,
+        paymentGatewayId: "dummy id", //TODO: Implement payment gateway logic
+      },
+    });
+
+    return createdSubscription;
+  });
+
+  return result;
 };
 
 const updateSubscription = async (
