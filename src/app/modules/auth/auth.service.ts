@@ -6,7 +6,7 @@ import httpStatus from "http-status";
 import { JwtHelpers } from "../../../helpers/jwt-helpers";
 import ApiError from "../../../utils/api-error";
 
-const signIn = async (payload: { email: string; password: string }) => {
+const login = async (payload: { email: string; password: string }) => {
   const userExist = await prismaClient.user.findUnique({
     where: {
       email: payload.email,
@@ -58,5 +58,5 @@ const signUp = async (payload: User) => {
 
 export const AuthService = {
   signUp,
-  signIn,
+  login,
 };

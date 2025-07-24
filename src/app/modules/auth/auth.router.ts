@@ -1,9 +1,21 @@
 import express from "express";
 import { AuthController } from "./auth.controller";
+import validateRequest from "../../middlewares/validate-request";
+import { AuthValidation } from "./auth.validator";
 
 const router = express.Router();
 
-router.route("/signup").post(AuthController.signup);
-router.route("/signin").post(AuthController.signIn);
+router
+  .route("/signup")
+  .post(
+    validateRequest(AuthValidation.signUpAuthZodSchema),
+    AuthController.signup
+  );
+router
+  .route("/login")
+  .post(
+    validateRequest(AuthValidation.loginAuthZodSchema),
+    AuthController.login
+  );
 
 export const AuthRouter = router;

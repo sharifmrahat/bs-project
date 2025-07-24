@@ -16,10 +16,10 @@ const signup = catchAsync(async (req, res) => {
   );
 });
 
-const signIn = catchAsync(async (req, res) => {
+const login = catchAsync(async (req, res) => {
   const userCredential = req.body;
 
-  const result = await AuthService.signIn(userCredential);
+  const result = await AuthService.login(userCredential);
 
   return responseData(
     {
@@ -32,5 +32,5 @@ const signIn = catchAsync(async (req, res) => {
 
 export const AuthController = {
   signup,
-  signIn,
+  login,
 };
