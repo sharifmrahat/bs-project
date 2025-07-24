@@ -1,4 +1,4 @@
-import catchAsync from "../../../shared/catchAsync";
+import catchAsync from "../../../shared/catch-async";
 import responseData from "../../../shared/response";
 import { UserService } from "./users.service";
 
