@@ -53,13 +53,11 @@ npm run dev
 
 ```
 
-## API Endpoints
-
--
-
 ## POSTMAN API Docs
 
 - https://www.postman.com/restless-shuttle-782020/brain-link/overview
+
+## API Endpoints
 
 ### Auth
 
