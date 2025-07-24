@@ -115,3 +115,17 @@ npm run dev
 - ✅ Prisma with PostgreSQL (works with Supabase)
 
 - ✅ Scalable project layout
+
+## Admin Credentials
+
+```
+email: rahat@gmail.com
+password: rahat1234
+
+```
+
+## DATABASE URI (Confidential)
+
+```
+postgresql://postgres.sawgzaknuyhubfpsoqxa:GytVAKLCTtFZADN8@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres
+```
