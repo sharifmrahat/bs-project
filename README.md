@@ -34,6 +34,8 @@ DIRECT_URL=your-direct-postgres-url # Optional for Prisma migration
 BCRYPT_SALT_ROUNDS=
 JWT_SECRET_ACCESS=
 JWT_SECRET_EXPIRY=
+NODEMAILER_EMAIL=
+NODEMAILER_PASS=
 
 ```
 
