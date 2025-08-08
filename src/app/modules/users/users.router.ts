@@ -8,6 +8,10 @@ const router = express.Router();
 router.route("/").get(auth(Role.admin), UserController.findUsers);
 
 router
+  .route("/profile")
+  .get(auth(Role.admin, Role.user), UserController.getMyProfile);
+
+router
   .route("/:id")
   .get(auth(Role.admin), UserController.findOneUser)
   .patch(auth(Role.admin), UserController.updateUser)

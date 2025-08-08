@@ -3,7 +3,9 @@ import responseData from "../../../shared/response";
 import { SubscriptionService } from "./subscriptions.service";
 
 const insertSubscription = catchAsync(async (req, res) => {
-  const result = await SubscriptionService.insertSubscription(req.body);
+  const userId = req.user.userId;
+  const planId = req.params?.id;
+  const result = await SubscriptionService.insertSubscription(userId, planId);
   return responseData({ message: "Subscription created", result }, res);
 });
 

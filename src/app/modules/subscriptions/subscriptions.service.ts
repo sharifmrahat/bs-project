@@ -1,28 +1,57 @@
 import httpStatus from "http-status";
 import prismaClient from "../../../shared/prisma-client";
-import { PaymentStatus, Subscription } from "@prisma/client";
+import {
+  PaymentStatus,
+  Subscription,
+  SubscriptionStatus,
+} from "@prisma/client";
 import ApiError from "../../../utils/api-error";
+import { getSubscriptionEndDate } from "../../../helpers/get-plan-endDate";
 
 const insertSubscription = async (
-  payload: Subscription & {
-    initialPayment: { amount: number; currency: string; status: PaymentStatus };
-  }
+  userId: string,
+  planId: string
 ): Promise<Subscription> => {
-  const { initialPayment, ...subscriptionData } = payload;
+  const existingSubscription = await prismaClient.subscription.findFirst({
+    where: { planId, userId },
+  });
+
+  if (existingSubscription) {
+    throw new ApiError(
+      httpStatus.CONFLICT,
+      "You've already subscribed to this plan"
+    );
+  }
+
+  const findPlan = await prismaClient.plan.findUnique({
+    where: { id: planId },
+  });
+
+  if (!findPlan)
+    throw new ApiError(httpStatus.NOT_FOUND, "Selected plan is not found");
+
+  const data = {
+    planId,
+    userId,
+    status: SubscriptionStatus.pending,
+    startDate: new Date(),
+    endDate: getSubscriptionEndDate(new Date(), findPlan.interval),
+    nextBillingDate: getSubscriptionEndDate(new Date(), findPlan.interval),
+    isActive: true,
+  };
 
   const result = await prismaClient.$transaction(async (tx) => {
     const createdSubscription = await tx.subscription.create({
-      data: subscriptionData,
+      data,
     });
 
     await tx.payment.create({
       data: {
         subscriptionId: createdSubscription.id,
-        amountCents: initialPayment.amount,
-        currency: initialPayment.currency,
-        status: initialPayment.status,
+        amount: findPlan.price,
+        status: PaymentStatus.paid,
         userId: createdSubscription.userId,
-        paymentGatewayId: "dummy id", //TODO: Implement payment gateway logic
+        //TODO: Implement payment gateway logic
       },
     });
 

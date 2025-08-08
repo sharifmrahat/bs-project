@@ -69,7 +69,7 @@ const findPlans = async (
 
   if (search)
     andCondition.push({
-      OR: ["title", "author", "genre"].map((field) => ({
+      OR: ["title", "subtitle", "description"].map((field) => ({
         [field]: {
           contains: search,
           mode: "insensitive",
@@ -80,7 +80,7 @@ const findPlans = async (
   const whereCondition: Prisma.PlanWhereInput =
     andCondition.length > 0 ? { AND: andCondition } : {};
 
-  const books = await prismaClient.plan.findMany({
+  const plans = await prismaClient.plan.findMany({
     where: whereCondition,
     skip,
     take: limit,
@@ -103,7 +103,7 @@ const findPlans = async (
       total: count,
       totalPage: !isNaN(count / limit) ? Math.ceil(count / limit) : 0,
     },
-    data: books,
+    data: plans,
   };
 };
 

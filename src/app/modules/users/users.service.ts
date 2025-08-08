@@ -1,7 +1,11 @@
 import httpStatus from "http-status";
 import prismaClient from "../../../shared/prisma-client";
-import { User } from "@prisma/client";
+import { Prisma, User } from "@prisma/client";
 import ApiError from "../../../utils/api-error";
+import { IFilterOption } from "../plans/plans.interface";
+import paginationHelpers, {
+  IPaginationOption,
+} from "../../../interfaces/pagination";
 
 const insertUser = async (payload: User): Promise<User> => {
   const createdUser = await prismaClient.user.create({
@@ -66,12 +70,65 @@ const findOneUser = async (
   return userExist as Omit<User, "password">;
 };
 
-const findUsers = async (): Promise<Partial<User>[]> => {
-  const users = await prismaClient.user.findMany({});
-  return users?.map((i) => {
-    const { password, ...user } = i;
-    return user;
+const findUsers = async (
+  filterOptions: IFilterOption,
+  paginationOptions: IPaginationOption
+) => {
+  const { limit, page, skip, sortBy, sortOrder } =
+    paginationHelpers(paginationOptions);
+
+  const andCondition = [];
+
+  const { search, ...options } = filterOptions;
+
+  if (Object.keys(options).length) {
+    andCondition.push({
+      AND: Object.entries(options).map(([field, value]) => {
+        return {
+          [field]: value,
+        };
+      }),
+    });
+  }
+
+  if (search)
+    andCondition.push({
+      OR: ["name", "email", "role"].map((field) => ({
+        [field]: {
+          contains: search,
+          mode: "insensitive",
+        },
+      })),
+    });
+
+  const whereCondition: Prisma.UserWhereInput =
+    andCondition.length > 0 ? { AND: andCondition } : {};
+
+  const users = await prismaClient.user.findMany({
+    where: whereCondition,
+    skip,
+    take: limit,
+    orderBy:
+      sortBy && sortOrder
+        ? { [sortBy]: sortOrder }
+        : {
+            createdAt: "desc",
+          },
   });
+
+  const count = await prismaClient.user.count({
+    where: whereCondition,
+  });
+
+  return {
+    meta: {
+      page,
+      size: limit,
+      total: count,
+      totalPage: !isNaN(count / limit) ? Math.ceil(count / limit) : 0,
+    },
+    data: users,
+  };
 };
 
 export const UserService = {

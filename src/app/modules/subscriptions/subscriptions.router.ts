@@ -9,12 +9,11 @@ const router = express.Router();
 
 router
   .route("/")
-  .post(
-    auth(Role.admin, Role.user),
-    validateRequest(SubscriptionValidation.createSubscriptionZodSchema),
-    SubscriptionController.insertSubscription
-  )
   .get(auth(Role.admin), SubscriptionController.findSubscriptions);
+
+router
+  .route("/subscribe/:id")
+  .post(auth(Role.user), SubscriptionController.insertSubscription);
 
 router
   .route("/:id")
