@@ -55,7 +55,7 @@ npm run dev
 
 ## POSTMAN API Docs
 
-- https://www.postman.com/restless-shuttle-782020/brain-link/overview
+- https://documenter.getpostman.com/view/21772045/2sB3B7NttP
 
 ## API Endpoints
 
@@ -133,5 +133,5 @@ password: rahat1234
 ## DATABASE URI (Confidential)
 
 ```
-postgresql://postgres.sawgzaknuyhubfpsoqxa:GytVAKLCTtFZADN8@aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres
+
 ```
